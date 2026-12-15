@@ -1,0 +1,12 @@
+{
+    "name": "demo/flight-sqlite",
+    "authors": [
+        {
+            "name": "Rojo Raben",
+            "email": "rojo.rabenanahary@gmail.com"
+        }
+    ],
+    "require": {
+        "flightphp/core": "^3.0"
+    }
+}
