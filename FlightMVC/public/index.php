@@ -1,0 +1,60 @@
+<?php
+require __DIR__ . '/../vendor/autoload.php';
+
+// Connexion SQLite partagée
+Flight::register('db', PDO::class, ['sqlite:' . __DIR__ . '/../database/app.sqlite'], function (PDO $pdo) {
+    $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+    $pdo->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);
+});
+require __DIR__ . '/../app/models/UserModel.php';
+session_start();
+Flight::set('flight.views.path', __DIR__ . '/../app/views');
+
+// Login / logout
+Flight::route('GET /login', function () {
+    Flight::render('login');
+});
+Flight::route('POST /login', function () {
+    $req = Flight::request()->data;
+    if (UserModel::authenticate((string) $req->login, (string) $req->password)) {
+        session_regenerate_id(true);
+        $_SESSION['user'] = $req->login;
+        Flight::redirect('/');
+        return;
+    }
+    Flight::render('login', ['error' => 'Identifiants incorrects']);
+});
+Flight::route('GET /logout', function () {
+    $_SESSION = [];
+    session_destroy();
+    Flight::redirect('/login');
+});
+
+// Protège toutes les autres routes
+Flight::before('start', function () {
+    $path = parse_url(Flight::request()->url, PHP_URL_PATH);
+    if (!isset($_SESSION['user']) && !in_array($path, ['/login'], true)) {
+        Flight::redirect('/login');
+        exit;
+    }
+});
+
+// Liste
+Flight::route('GET /', function () {
+    $etudiants = Flight::db()->query('SELECT * FROM etudiant ORDER BY nom')->fetchAll();
+    Flight::render('liste', ['etudiants' => $etudiants]);
+});
+
+// Fiche
+Flight::route('GET /etudiant/@id:[0-9]+', function ($id) {
+    $st = Flight::db()->prepare('SELECT * FROM etudiant WHERE id = ?');
+    $st->execute([$id]);
+    $etudiant = $st->fetch();
+    if (!$etudiant) {
+        Flight::notFound();
+        return;
+    }
+    Flight::render('fiche', ['e' => $etudiant]);
+});
+
+Flight::start();
