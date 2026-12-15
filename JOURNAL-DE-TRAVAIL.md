@@ -10,15 +10,10 @@
 
 | Champ | Valeur |
 |---|---|
-<<<<<<< HEAD
 | Promotion / groupe | P19 A|
 | Date du TD | 2026-12-15|
 | Dépôt Git (URL) | https://github.com/stephanie232/ecommerce-20261215 |
-=======
-| Promotion / groupe | |
-| Date du TD | |
-| Dépôt Git (URL) | https://... |
->>>>>>> 4ee715ad2d4d7901d10682b954c2291215e1f85b
+
 | Branche rendue | `main` |
 | Dernier commit rendu (hash) | |
 | Lien vers le dépôt public ou accès donné à l'enseignant | |
