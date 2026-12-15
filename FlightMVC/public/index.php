@@ -2,11 +2,12 @@
 require __DIR__ . '/../vendor/autoload.php';
 
 // Connexion SQLite partagée
-Flight::register('db', PDO::class, ['sqlite:' . __DIR__ . '/../database/app.sqlite'], function (PDO $pdo) {
+Flight::register('db', PDO::class, ['sqlite:' . __DIR__ . '/../database/shop.db'], function (PDO $pdo) {
     $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
     $pdo->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);
 });
 require __DIR__ . '/../app/models/UserModel.php';
+require __DIR__ . '/../app/models/CategorieModel.php';
 session_start();
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
 
@@ -58,3 +59,13 @@ Flight::route('GET /etudiant/@id:[0-9]+', function ($id) {
 });
 
 Flight::start();
+// Liste des catégories
+Flight::route('GET /categories', function () {
+
+    $categories = CategorieModel::liste_categories();
+
+    Flight::render('categories', [
+        'categories' => $categories
+    ]);
+
+});
