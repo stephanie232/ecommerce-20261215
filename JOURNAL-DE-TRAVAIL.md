@@ -10,9 +10,15 @@
 
 | Champ | Valeur |
 |---|---|
+<<<<<<< HEAD
+| Promotion / groupe | P19 A|
+| Date du TD | 2026-12-15|
+| Dépôt Git (URL) | https://github.com/stephanie232/ecommerce-20261215 |
+=======
 | Promotion / groupe | |
 | Date du TD | |
 | Dépôt Git (URL) | https://... |
+>>>>>>> 4ee715ad2d4d7901d10682b954c2291215e1f85b
 | Branche rendue | `main` |
 | Dernier commit rendu (hash) | |
 | Lien vers le dépôt public ou accès donné à l'enseignant | |
@@ -20,9 +26,11 @@
 ### Membres du groupe
 
 | N° | Nom | Prénom | Numéro d'étudiant | E-mail | Identifiant Git (pseudo et e-mail des commits) |
-|---|---|---|---|---|---|
-| 1 | | | | | |
-| 2 | | | | | |
+<<<<<<< HEAD
+|---|---|---|--|----|---|
+| 1 |Tuverson | stephanie| ETU004694|nihstephanie@gmail.com |stephanie232 |
+| 2 | Zafimanjaka|Biza Francie | ETU004990| zafimanjakafrancie@gmail.com|Francie05 |
+
 
 > L'identifiant Git doit correspondre aux auteurs des commits (`git config user.name` et `git config user.email`). Chaque membre fait ses propres commits depuis son compte.
 
